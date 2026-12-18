@@ -175,6 +175,7 @@ xcrun --sdk iphoneos swiftc \
     -framework UniformTypeIdentifiers \
     -lcompression \
     "${REPO_ROOT}/ios/app/AppDelegate.swift" \
+    "${REPO_ROOT}/ios/app/Localization.swift" \
     "${REPO_ROOT}/ios/app/IosLauncherState.swift" \
     "${REPO_ROOT}/ios/app/WebLauncherViewController.swift" \
     "${REPO_ROOT}/ios/app/LauncherViewController.swift" \
@@ -182,6 +183,12 @@ xcrun --sdk iphoneos swiftc \
     -o "${APP_DIR}/tMLPocket"
 
 cp -f "${REPO_ROOT}/ios/app/Info.plist" "${APP_DIR}/Info.plist"
+# Bundle localization resources (en.lproj / zh-Hans.lproj Localizable.strings).
+for lproj in "${REPO_ROOT}"/ios/app/*.lproj; do
+    [[ -d "${lproj}" ]] || continue
+    cp -R "${lproj}" "${APP_DIR}/"
+    echo "  Bundled localization $(basename "${lproj}")"
+done
 if [[ -n "${IOS_BUILD_NUMBER:-}" ]]; then
     /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${IOS_BUILD_NUMBER}" "${APP_DIR}/Info.plist"
 fi

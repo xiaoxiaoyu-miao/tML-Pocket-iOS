@@ -36,7 +36,7 @@ final class IosLauncherState {
     // Live operation state mirrored into NativeSnapshot.
     var busy = false
     var operation = "state"
-    var statusMessage = "Ready"
+    var statusMessage = tmlL("Ready")
     var progressPercent = -1
     var lastError: String?
     var launchStage: String?
@@ -369,7 +369,7 @@ final class IosLauncherState {
             .replacingOccurrences(of: "/", with: "_")
             .replacingOccurrences(of: "..", with: "_")
         guard !clean.isEmpty else {
-            throw NSError(domain: "tMLPocket", code: 1, userInfo: [NSLocalizedDescriptionKey: "Invalid pack name"])
+            throw NSError(domain: "tMLPocket", code: 1, userInfo: [NSLocalizedDescriptionKey: tmlL("Invalid pack name")])
         }
         let mods = readEnabledModIds().sorted()
         let data = try JSONSerialization.data(withJSONObject: mods, options: [.prettyPrinted])
@@ -384,7 +384,7 @@ final class IosLauncherState {
         let file = modPacksDir.appendingPathComponent("\(clean).json")
         let data = try Data(contentsOf: file)
         guard let arr = try JSONSerialization.jsonObject(with: data) as? [String] else {
-            throw NSError(domain: "tMLPocket", code: 2, userInfo: [NSLocalizedDescriptionKey: "Invalid modpack JSON"])
+            throw NSError(domain: "tMLPocket", code: 2, userInfo: [NSLocalizedDescriptionKey: tmlL("Invalid modpack JSON")])
         }
         try writeEnabledModIds(Set(arr))
         notifySnapshotChanged()
@@ -538,7 +538,7 @@ final class IosLauncherState {
                 "packageVersion": "1.0",
                 "rendererId": "native",
                 "displayName": "Metal (SDL_GPU)",
-                "description": "Native iOS Metal renderer via FNA3D SDL_GPU + MojoShader MSL.",
+                "description": tmlL("Native iOS Metal renderer via FNA3D SDL_GPU + MojoShader MSL."),
                 "backend": "metal"
             ]],
             "preferences": readPreferences(),
@@ -714,7 +714,7 @@ final class IosLauncherState {
                 importedCount += 1
             }
             if importedCount == 0 {
-                throw NSError(domain: "tMLPocket", code: 4, userInfo: [NSLocalizedDescriptionKey: "Select a .zip resource pack file."])
+                throw NSError(domain: "tMLPocket", code: 4, userInfo: [NSLocalizedDescriptionKey: tmlL("Select a .zip resource pack file.")])
             }
         case "mod":
             try fm.createDirectory(at: modsDir, withIntermediateDirectories: true)
@@ -730,7 +730,7 @@ final class IosLauncherState {
                 importedCount += 1
             }
             if importedCount == 0 {
-                throw NSError(domain: "tMLPocket", code: 4, userInfo: [NSLocalizedDescriptionKey: "Select .tmod or .json mod files."])
+                throw NSError(domain: "tMLPocket", code: 4, userInfo: [NSLocalizedDescriptionKey: tmlL("Select .tmod or .json mod files.")])
             }
         case "pack":
             try fm.createDirectory(at: modPacksDir, withIntermediateDirectories: true)
@@ -744,10 +744,10 @@ final class IosLauncherState {
                 importedCount += 1
             }
             if importedCount == 0 {
-                throw NSError(domain: "tMLPocket", code: 4, userInfo: [NSLocalizedDescriptionKey: "Select a .json modpack file."])
+                throw NSError(domain: "tMLPocket", code: 4, userInfo: [NSLocalizedDescriptionKey: tmlL("Select a .json modpack file.")])
             }
         default:
-            throw NSError(domain: "tMLPocket", code: 3, userInfo: [NSLocalizedDescriptionKey: "Unsupported import kind on iOS: \(kind)"])
+            throw NSError(domain: "tMLPocket", code: 3, userInfo: [NSLocalizedDescriptionKey: tmlL("Unsupported import kind on iOS: %@", kind)])
         }
         notifySnapshotChanged()
     }
@@ -768,7 +768,7 @@ final class IosLauncherState {
             }
         }
 
-        progress("Reading \(label)...", 0)
+        progress(tmlL("Reading %@...", label), 0)
         try withReadableFile(archiveURL) { readableURL in
             try ZipExtractor.extract(
                 zipURL: readableURL,
@@ -777,7 +777,7 @@ final class IosLauncherState {
                 cancelled: { [weak self] in self?.cancelFlag ?? false }
             ) { done, total in
                 let pct = total > 0 ? (done * 100) / total : 0
-                progress("Extracting \(label): \(done) / \(total)", pct)
+                progress(tmlL("Extracting %@: %@ / %@", label, String(done), String(total)), pct)
             }
         }
 
@@ -805,7 +805,7 @@ final class IosLauncherState {
     func fetchGitHubReleases(page: Int, completion: @escaping (Result<[String: Any], Error>) -> Void) {
         let pageNum = max(1, page)
         guard let url = URL(string: "https://api.github.com/repos/tModLoader/tModLoader/releases?per_page=15&page=\(pageNum)") else {
-            completion(.failure(NSError(domain: "tMLPocket", code: 10, userInfo: [NSLocalizedDescriptionKey: "Invalid GitHub URL"])))
+            completion(.failure(NSError(domain: "tMLPocket", code: 10, userInfo: [NSLocalizedDescriptionKey: tmlL("Invalid GitHub URL")])))
             return
         }
         var req = URLRequest(url: url, timeoutInterval: 20)
@@ -819,7 +819,7 @@ final class IosLauncherState {
             }
             guard let data = data,
                   let rawList = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else {
-                completion(.failure(NSError(domain: "tMLPocket", code: 11, userInfo: [NSLocalizedDescriptionKey: "Invalid GitHub release payload"])))
+                completion(.failure(NSError(domain: "tMLPocket", code: 11, userInfo: [NSLocalizedDescriptionKey: tmlL("Invalid GitHub release payload")])))
                 return
             }
 
@@ -863,14 +863,14 @@ final class IosLauncherState {
     func downloadRelease(id: String, completion: @escaping (Result<Bool, Error>) -> Void) {
         let cached: CachedRelease? = stateQueue.sync { releaseCache[id] }
         guard let rel = cached, let url = URL(string: rel.downloadURL) else {
-            completion(.failure(NSError(domain: "tMLPocket", code: 12, userInfo: [NSLocalizedDescriptionKey: "Release metadata missing; refresh releases list first."])))
+            completion(.failure(NSError(domain: "tMLPocket", code: 12, userInfo: [NSLocalizedDescriptionKey: tmlL("Release metadata missing; refresh releases list first.")])))
             return
         }
 
         cancelFlag = false
         busy = true
         operation = "download"
-        statusMessage = "Downloading tModLoader \(rel.tag)..."
+        statusMessage = tmlL("Downloading tModLoader %@...", rel.tag)
         progressPercent = 0
         lastError = nil
         notifySnapshotChanged()
@@ -885,8 +885,8 @@ final class IosLauncherState {
             self.activeDownloadTask = nil
 
             if self.cancelFlag {
-                self.finishOperation(error: "Cancelled")
-                completion(.failure(NSError(domain: "tMLPocket", code: 13, userInfo: [NSLocalizedDescriptionKey: "Download cancelled"])))
+                self.finishOperation(error: tmlL("Cancelled"))
+                completion(.failure(NSError(domain: "tMLPocket", code: 13, userInfo: [NSLocalizedDescriptionKey: tmlL("Download cancelled")])))
                 return
             }
             if let err = err {
@@ -895,14 +895,14 @@ final class IosLauncherState {
                 return
             }
             guard let tempURL = tempURL else {
-                let missing = NSError(domain: "tMLPocket", code: 14, userInfo: [NSLocalizedDescriptionKey: "Downloaded archive missing"])
+                let missing = NSError(domain: "tMLPocket", code: 14, userInfo: [NSLocalizedDescriptionKey: tmlL("Downloaded archive missing")])
                 self.finishOperation(error: missing.localizedDescription)
                 completion(.failure(missing))
                 return
             }
 
             do {
-                self.statusMessage = "Installing tModLoader \(rel.tag)..."
+                self.statusMessage = tmlL("Installing tModLoader %@...", rel.tag)
                 self.progressPercent = 85
                 self.notifySnapshotChanged()
                 try self.extractArchive(tempURL, to: self.tmlDir, mode: .tmodloader, label: "tModLoader \(rel.tag)") { msg, pct in
@@ -926,7 +926,7 @@ final class IosLauncherState {
             if pct != lastObservedPct {
                 lastObservedPct = pct
                 self.progressPercent = pct
-                self.statusMessage = "Downloading tModLoader \(rel.tag)... \(pct)%"
+                self.statusMessage = tmlL("Downloading tModLoader %@... %@", rel.tag, "\(pct)%")
                 self.notifySnapshotChanged()
             }
         }
@@ -949,7 +949,7 @@ final class IosLauncherState {
         progressPercent = -1
         launchStage = nil
         lastError = error
-        statusMessage = error ?? "Ready"
+        statusMessage = error ?? tmlL("Ready")
         notifySnapshotChanged()
     }
 

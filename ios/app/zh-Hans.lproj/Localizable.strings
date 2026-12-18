@@ -1,0 +1,80 @@
+/* tML Pocket iOS - Simplified Chinese (zh-Hans) */
+
+/* LauncherViewController */
+"Auto (JIT)" = "自动 (JIT)";
+"RyuJIT" = "RyuJIT";
+"No-JIT" = "无 JIT";
+"W^X: RWX (0)" = "W^X: RWX (0)";
+"W^X: Dual-Map (1)" = "W^X: 双映射 (1)";
+"Perf: Auto" = "性能: 自动";
+"Perf: Low-RAM" = "性能: 低内存";
+"Perf: Off" = "性能: 关闭";
+"Scale: 100%" = "缩放: 100%";
+"Scale: 80%" = "缩放: 80%";
+"Scale: 65%" = "缩放: 65%";
+"iOS JIT & Diagnostics" = "iOS JIT 与诊断";
+"1. Device & Runtime Diagnostics" = "1. 设备与运行时诊断";
+"2. Vertical-Slice Verification" = "2. 纵向切片自检";
+"3. Game Packages & Launch" = "3. 游戏资源包与启动";
+"4. Live Diagnostics Log" = "4. 实时诊断日志";
+"Run Runtime & Metal Self-Test" = "运行运行时与 Metal 自检";
+"Tests CoreCLR 11, JIT, C bridge, MonoMod ARM64 hooks, SDL3/SDL2-compat, FNA3D Metal, and FAudio. No Terraria files required." = "测试 CoreCLR 11、JIT、C 桥接、MonoMod ARM64 钩子、SDL3/SDL2 兼容层、FNA3D Metal 与 FAudio。无需 Terraria 文件。";
+"Import ZIPs below or drop files via Apple Files app -> On My iPhone -> tML Pocket -> games/." = "在下方导入 ZIP，或通过「文件」App -> 我的 iPhone -> tML Pocket -> games/ 放入文件。";
+"Import tModLoader .zip" = "导入 tModLoader .zip";
+"Import Terraria (.sh / .zip)" = "导入 Terraria (.sh / .zip)";
+"Import Mods (.tmod)" = "导入模组 (.tmod)";
+"Launch tModLoader" = "启动 tModLoader";
+"Copy Logs to Clipboard" = "复制日志到剪贴板";
+"JIT: ACTIVE (CS_DEBUGGED)" = "JIT: 已启用 (CS_DEBUGGED)";
+"JIT: INACTIVE — attach StikDebug / StikJIT" = "JIT: 未启用 — 请用 StikDebug / StikJIT 附加";
+"CoreCLR is already initialized for this session; restart app to change JIT/W^X mode." = "本次会话已初始化 CoreCLR；更改 JIT/W^X 模式需重启 App。";
+"Device: %@ (iOS %@)\nDisplay: %.0fx%.0f px\nRAM Budget: %.2f GB avail / %.2f GB phys (App: %.0f MB)\nBundle: %@" = "设备: %@ (iOS %@)\n显示: %.0fx%.0f 像素\n内存预算: 可用 %.2f GB / 物理 %.2f GB (应用占用: %.0f MB)\nBundle: %@";
+"READY (%@)" = "就绪 (%@)";
+"MISSING (games/tmodloader/tModLoader.dll)" = "缺失 (games/tmodloader/tModLoader.dll)";
+"READY (Content/Images found)" = "就绪 (已找到 Content/Images)";
+"MISSING (games/terraria/Content/Images)" = "缺失 (games/terraria/Content/Images)";
+"tModLoader: %@\nTerraria Content: %@\nMods: %@ .tmod file(s) in userdata/Mods" = "tModLoader: %@\nTerraria Content: %@\n模组: userdata/Mods 中有 %@ 个 .tmod 文件";
+
+/* Overlay / status */
+"Launching tModLoader" = "正在启动 tModLoader";
+"Initializing CoreCLR & Metal..." = "正在初始化 CoreCLR 与 Metal...";
+"Importing" = "正在导入";
+"Importing %@" = "正在导入 %@";
+"Importing %@..." = "正在导入 %@...";
+"Reading archive..." = "正在读取压缩包...";
+"Reading %@..." = "正在读取 %@...";
+"Extracting %@: %@ / %@" = "正在解压 %@：%@ / %@";
+"Ready" = "就绪";
+"Cancelled" = "已取消";
+"Downloading tModLoader %@..." = "正在下载 tModLoader %@...";
+"Downloading tModLoader %@... %@" = "正在下载 tModLoader %@... %@";
+"Installing tModLoader %@..." = "正在安装 tModLoader %@...";
+
+/* Errors / alerts */
+"Launch Failed" = "启动失败";
+"Open Logs" = "打开日志";
+"OK" = "确定";
+"Launch already in progress" = "已在启动中";
+"tModLoader exited with code %@" = "tModLoader 退出码为 %@";
+"tModLoader exited with code %@. Check View Logs or iOS JIT -> Share for details." = "tModLoader 退出码为 %@。请查看日志，或到 iOS JIT -> 分享 查看详情。";
+"tModLoader is not installed. Download a release or import tModLoader.zip first." = "尚未安装 tModLoader。请先下载发行版或导入 tModLoader.zip。";
+"Terraria Content is missing. Import Terraria Content ZIP or place Content/Images in Files -> tML Pocket -> games/terraria/." = "缺少 Terraria Content。请导入 Terraria Content ZIP，或将 Content/Images 放到 文件 -> tML Pocket -> games/terraria/。";
+"Another import is already in progress" = "已有导入任务正在进行";
+"No valid files selected." = "未选择有效文件。";
+"Invalid export destination" = "无效的导出目标";
+"Not yet available on iOS: %@" = "iOS 版暂不支持：%@";
+"iOS apps cannot read the App Store Terraria app due to Apple sandboxing. Please import PC Terraria Content (.zip) or a GOG installer (.sh / .zip) instead." = "由于 Apple 沙盒限制，iOS 应用无法读取 App Store 版 Terraria。请改为导入 PC 版 Terraria Content (.zip) 或 GOG 安装包 (.sh / .zip)。";
+"Invalid pack name" = "无效的整合包名称";
+"Invalid modpack JSON" = "无效的整合包 JSON";
+"Select a .zip resource pack file." = "请选择 .zip 资源包文件。";
+"Select .tmod or .json mod files." = "请选择 .tmod 或 .json 模组文件。";
+"Select a .json modpack file." = "请选择 .json 整合包文件。";
+"Unsupported import kind on iOS: %@" = "iOS 不支持的导入类型：%@";
+"Invalid GitHub URL" = "无效的 GitHub 地址";
+"Invalid GitHub release payload" = "无效的 GitHub 发布数据";
+"Release metadata missing; refresh releases list first." = "缺少发布信息；请先刷新版本列表。";
+"Download cancelled" = "下载已取消";
+"Downloaded archive missing" = "下载的压缩包缺失";
+
+/* Renderer description */
+"Native iOS Metal renderer via FNA3D SDL_GPU + MojoShader MSL." = "基于 FNA3D SDL_GPU + MojoShader MSL 的原生 iOS Metal 渲染器。";

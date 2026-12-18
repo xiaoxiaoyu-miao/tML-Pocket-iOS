@@ -60,11 +60,11 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
 
     private let jitBadge = UILabel()
     private let infoLabel = UILabel()
-    private let modeControl = UISegmentedControl(items: ["Auto (JIT)", "RyuJIT", "No-JIT"])
-    private let wxControl = UISegmentedControl(items: ["W^X: RWX (0)", "W^X: Dual-Map (1)"])
+    private let modeControl = UISegmentedControl(items: [tmlL("Auto (JIT)"), tmlL("RyuJIT"), tmlL("No-JIT")])
+    private let wxControl = UISegmentedControl(items: [tmlL("W^X: RWX (0)"), tmlL("W^X: Dual-Map (1)")])
     private let runtimeLockHint = UILabel()
-    private let perfControl = UISegmentedControl(items: ["Perf: Auto", "Perf: Low-RAM", "Perf: Off"])
-    private let scaleControl = UISegmentedControl(items: ["Scale: 100%", "Scale: 80%", "Scale: 65%"])
+    private let perfControl = UISegmentedControl(items: [tmlL("Perf: Auto"), tmlL("Perf: Low-RAM"), tmlL("Perf: Off")])
+    private let scaleControl = UISegmentedControl(items: [tmlL("Scale: 100%"), tmlL("Scale: 80%"), tmlL("Scale: 65%")])
     private let filesStatusLabel = UILabel()
 
     private let selfTestButton = UIButton(type: .system)
@@ -90,7 +90,7 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "iOS JIT & Diagnostics"
+        title = tmlL("iOS JIT & Diagnostics")
         view.backgroundColor = .systemGroupedBackground
 
         if presentingViewController != nil {
@@ -168,7 +168,7 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
         runtimeLockHint.numberOfLines = 0
         runtimeLockHint.isHidden = true
 
-        stackView.addArrangedSubview(makeCard(title: "1. Device & Runtime Diagnostics", views: [
+        stackView.addArrangedSubview(makeCard(title: tmlL("1. Device & Runtime Diagnostics"), views: [
             jitBadge,
             infoLabel,
             modeControl,
@@ -179,16 +179,16 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
         ]))
 
         // 2. Self-Test Card
-        configureButton(selfTestButton, title: "Run Runtime & Metal Self-Test", color: .systemBlue)
+        configureButton(selfTestButton, title: tmlL("Run Runtime & Metal Self-Test"), color: .systemBlue)
         selfTestButton.addTarget(self, action: #selector(runSelfTest), for: .touchUpInside)
 
         let selfTestHint = UILabel()
-        selfTestHint.text = "Tests CoreCLR 11, JIT, C bridge, MonoMod ARM64 hooks, SDL3/SDL2-compat, FNA3D Metal, and FAudio. No Terraria files required."
+        selfTestHint.text = tmlL("Tests CoreCLR 11, JIT, C bridge, MonoMod ARM64 hooks, SDL3/SDL2-compat, FNA3D Metal, and FAudio. No Terraria files required.")
         selfTestHint.font = .systemFont(ofSize: 12)
         selfTestHint.textColor = .secondaryLabel
         selfTestHint.numberOfLines = 0
 
-        stackView.addArrangedSubview(makeCard(title: "2. Vertical-Slice Verification", views: [
+        stackView.addArrangedSubview(makeCard(title: tmlL("2. Vertical-Slice Verification"), views: [
             selfTestHint,
             selfTestButton
         ]))
@@ -198,21 +198,21 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
         filesStatusLabel.numberOfLines = 0
 
         let filesHint = UILabel()
-        filesHint.text = "Import ZIPs below or drop files via Apple Files app -> On My iPhone -> tML Pocket -> games/."
+        filesHint.text = tmlL("Import ZIPs below or drop files via Apple Files app -> On My iPhone -> tML Pocket -> games/.")
         filesHint.font = .systemFont(ofSize: 12)
         filesHint.textColor = .secondaryLabel
         filesHint.numberOfLines = 0
 
-        configureButton(importTmlButton, title: "Import tModLoader .zip", color: .secondarySystemFill, titleColor: .label)
+        configureButton(importTmlButton, title: tmlL("Import tModLoader .zip"), color: .secondarySystemFill, titleColor: .label)
         importTmlButton.addTarget(self, action: #selector(importTmlTapped), for: .touchUpInside)
 
-        configureButton(importContentButton, title: "Import Terraria (.sh / .zip)", color: .secondarySystemFill, titleColor: .label)
+        configureButton(importContentButton, title: tmlL("Import Terraria (.sh / .zip)"), color: .secondarySystemFill, titleColor: .label)
         importContentButton.addTarget(self, action: #selector(importContentTapped), for: .touchUpInside)
 
-        configureButton(importModsButton, title: "Import Mods (.tmod)", color: .secondarySystemFill, titleColor: .label)
+        configureButton(importModsButton, title: tmlL("Import Mods (.tmod)"), color: .secondarySystemFill, titleColor: .label)
         importModsButton.addTarget(self, action: #selector(importModsTapped), for: .touchUpInside)
 
-        configureButton(launchButton, title: "Launch tModLoader", color: .systemGreen)
+        configureButton(launchButton, title: tmlL("Launch tModLoader"), color: .systemGreen)
         launchButton.addTarget(self, action: #selector(launchGameTapped), for: .touchUpInside)
 
         let importRow = UIStackView(arrangedSubviews: [importTmlButton, importContentButton])
@@ -220,7 +220,7 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
         importRow.distribution = .fillEqually
         importRow.spacing = 8
 
-        stackView.addArrangedSubview(makeCard(title: "3. Game Packages & Launch", views: [
+        stackView.addArrangedSubview(makeCard(title: tmlL("3. Game Packages & Launch"), views: [
             filesStatusLabel,
             filesHint,
             importRow,
@@ -237,10 +237,10 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
         logTextView.heightAnchor.constraint(equalToConstant: 240).isActive = true
 
         let copyBtn = UIButton(type: .system)
-        configureButton(copyBtn, title: "Copy Logs to Clipboard", color: .secondarySystemFill, titleColor: .label)
+        configureButton(copyBtn, title: tmlL("Copy Logs to Clipboard"), color: .secondarySystemFill, titleColor: .label)
         copyBtn.addTarget(self, action: #selector(copyLogs), for: .touchUpInside)
 
-        stackView.addArrangedSubview(makeCard(title: "4. Live Diagnostics Log", views: [
+        stackView.addArrangedSubview(makeCard(title: tmlL("4. Live Diagnostics Log"), views: [
             logTextView,
             copyBtn
         ]))
@@ -285,11 +285,11 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
         let jit = tml_ios_is_jit_enabled() != 0
         let coreClrReady = tml_ios_is_coreclr_initialized() != 0
         if jit {
-            jitBadge.text = "JIT: ACTIVE (CS_DEBUGGED)"
+            jitBadge.text = tmlL("JIT: ACTIVE (CS_DEBUGGED)")
             jitBadge.backgroundColor = UIColor.systemGreen.withAlphaComponent(0.2)
             jitBadge.textColor = .systemGreen
         } else {
-            jitBadge.text = "JIT: INACTIVE — attach StikDebug / StikJIT"
+            jitBadge.text = tmlL("JIT: INACTIVE — attach StikDebug / StikJIT")
             jitBadge.backgroundColor = UIColor.systemOrange.withAlphaComponent(0.2)
             jitBadge.textColor = .systemOrange
         }
@@ -297,7 +297,7 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
         modeControl.isEnabled = !coreClrReady && !busy
         wxControl.isEnabled = !coreClrReady && !busy
         runtimeLockHint.isHidden = !coreClrReady
-        runtimeLockHint.text = "CoreCLR is already initialized for this session; restart app to change JIT/W^X mode."
+        runtimeLockHint.text = tmlL("CoreCLR is already initialized for this session; restart app to change JIT/W^X mode.")
 
         let availBytes = tml_ios_available_memory_bytes()
         let physBytes = tml_ios_physical_memory_bytes()
@@ -307,8 +307,8 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
         let usedMB = Double(pssKiB) / 1024.0
         let screen = UIScreen.main.nativeBounds.size
 
-        infoLabel.text = String(
-            format: "Device: %@ (iOS %@)\nDisplay: %.0fx%.0f px\nRAM Budget: %.2f GB avail / %.2f GB phys (App: %.0f MB)\nBundle: %@",
+        infoLabel.text = tmlL(
+            "Device: %@ (iOS %@)\nDisplay: %.0fx%.0f px\nRAM Budget: %.2f GB avail / %.2f GB phys (App: %.0f MB)\nBundle: %@",
             UIDevice.current.model,
             UIDevice.current.systemVersion,
             max(screen.width, screen.height),
@@ -322,9 +322,9 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
         let tmlDll = findTmlAssembly()
         let contentDir = findTerrariaContent()
         let modCount = countInstalledMods()
-        let tmlState = tmlDll.map { "READY (\($0.lastPathComponent))" } ?? "MISSING (games/tmodloader/tModLoader.dll)"
-        let contentState = contentDir != nil ? "READY (Content/Images found)" : "MISSING (games/terraria/Content/Images)"
-        filesStatusLabel.text = "tModLoader: \(tmlState)\nTerraria Content: \(contentState)\nMods: \(modCount) .tmod file(s) in userdata/Mods"
+        let tmlState = tmlDll.map { tmlL("READY (%@)", $0.lastPathComponent) } ?? tmlL("MISSING (games/tmodloader/tModLoader.dll)")
+        let contentState = contentDir != nil ? tmlL("READY (Content/Images found)") : tmlL("MISSING (games/terraria/Content/Images)")
+        filesStatusLabel.text = tmlL("tModLoader: %@\nTerraria Content: %@\nMods: %@ .tmod file(s) in userdata/Mods", tmlState, contentState, String(modCount))
 
         launchButton.isEnabled = !busy && tmlDll != nil && contentDir != nil
         launchButton.alpha = launchButton.isEnabled ? 1.0 : 0.45
@@ -459,7 +459,7 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
         let docsPath = docsDir.path
         let cachePath = cacheDir.path
 
-        updateStartupOverlay(title: "Launching tModLoader", detail: "Initializing CoreCLR & Metal...", progress: -1)
+        updateStartupOverlay(title: tmlL("Launching tModLoader"), detail: tmlL("Initializing CoreCLR & Metal..."), progress: -1)
         appendLog("[Launcher] Launching \(tmlDll.path) with Content=\(contentDir.path)")
 
         Timer.scheduledTimer(withTimeInterval: 0.1, repeats: false) { [weak self] _ in
@@ -523,7 +523,7 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
         busy = true
         refreshDiagnostics()
         appendLog("[Import] Extracting \(url.lastPathComponent)...")
-        updateStartupOverlay(title: "Importing \(label)", detail: "Reading archive...", progress: 0)
+        updateStartupOverlay(title: tmlL("Importing %@", label), detail: tmlL("Reading archive..."), progress: 0)
 
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             guard let self = self else { return }
@@ -531,7 +531,7 @@ final class LauncherViewController: UIViewController, UIDocumentPickerDelegate {
             do {
                 try self.sharedState.importLocalFiles(kind: importKind, urls: [url]) { msg, pct in
                     DispatchQueue.main.async {
-                        self.updateStartupOverlay(title: "Importing \(label)", detail: msg, progress: pct)
+                        self.updateStartupOverlay(title: tmlL("Importing %@", label), detail: msg, progress: pct)
                     }
                 }
                 DispatchQueue.main.async {

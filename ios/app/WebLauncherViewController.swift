@@ -504,7 +504,7 @@ final class WebLauncherViewController: UIViewController, WKScriptMessageHandler,
             let name = (params["name"] as? String) ?? "export.json"
             let text = (params["text"] as? String) ?? ""
             guard let dir = state.resolveFileURL(rootId: rootId, relativePath: relPath) else {
-                replyErr(id, message: "Invalid export destination")
+                replyErr(id, message: tmlL("Invalid export destination"))
                 return
             }
             let safeName = (name as NSString).lastPathComponent
@@ -518,7 +518,7 @@ final class WebLauncherViewController: UIViewController, WKScriptMessageHandler,
 
         case "import.pick":
             guard !state.busy, pendingPickRequestId == nil else {
-                replyErr(id, message: "Another import is already in progress")
+                replyErr(id, message: tmlL("Another import is already in progress"))
                 return
             }
             let kind = (params["kind"] as? String) ?? ""
@@ -540,7 +540,7 @@ final class WebLauncherViewController: UIViewController, WKScriptMessageHandler,
                 return state.resolveFileURL(rootId: root, relativePath: path)
             }
             guard !resolvedURLs.isEmpty else {
-                replyErr(id, message: "No valid files selected.")
+                replyErr(id, message: tmlL("No valid files selected."))
                 return
             }
             runImport(kind: kind, urls: resolvedURLs, requestId: id)
@@ -569,7 +569,7 @@ final class WebLauncherViewController: UIViewController, WKScriptMessageHandler,
         case "terraria.mobile.convert":
             replyErr(
                 id,
-                message: "iOS apps cannot read the App Store Terraria app due to Apple sandboxing. Please import PC Terraria Content (.zip) or a GOG installer (.sh / .zip) instead."
+                message: tmlL("iOS apps cannot read the App Store Terraria app due to Apple sandboxing. Please import PC Terraria Content (.zip) or a GOG installer (.sh / .zip) instead.")
             )
 
         case "terraria.mobile.openStore":
@@ -593,19 +593,19 @@ final class WebLauncherViewController: UIViewController, WKScriptMessageHandler,
             replyOk(id, data: true)
 
         default:
-            replyErr(id, message: "Not yet available on iOS: \(method)")
+            replyErr(id, message: tmlL("Not yet available on iOS: %@", method))
         }
     }
 
     private func runImport(kind: String, urls: [URL], requestId: String, cleanupTempCopies: Bool = false) {
         state.busy = true
         state.operation = "import"
-        state.statusMessage = "Importing \(kind)..."
+        state.statusMessage = tmlL("Importing %@...", kind)
         state.progressPercent = 0
         state.lastError = nil
         lastProgressSnapshotTime = 0
         pushSnapshot()
-        updateStartupOverlay(title: "Importing", detail: "Reading \(urls.first?.lastPathComponent ?? kind)...", progress: 0)
+        updateStartupOverlay(title: tmlL("Importing"), detail: tmlL("Reading %@...", urls.first?.lastPathComponent ?? kind), progress: 0)
 
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             guard let self = self else { return }
@@ -619,7 +619,7 @@ final class WebLauncherViewController: UIViewController, WKScriptMessageHandler,
                     DispatchQueue.main.async {
                         self.state.statusMessage = msg
                         self.state.progressPercent = pct
-                        self.updateStartupOverlay(title: "Importing", detail: msg, progress: pct)
+                        self.updateStartupOverlay(title: tmlL("Importing"), detail: msg, progress: pct)
                         self.pushThrottledProgressSnapshot()
                     }
                 }
@@ -628,7 +628,7 @@ final class WebLauncherViewController: UIViewController, WKScriptMessageHandler,
                     self.state.busy = false
                     self.state.operation = "state"
                     self.state.progressPercent = -1
-                    self.state.statusMessage = "Ready"
+                    self.state.statusMessage = tmlL("Ready")
                     self.pushSnapshot()
                     self.replyOk(requestId, data: true)
                 }
@@ -676,15 +676,15 @@ final class WebLauncherViewController: UIViewController, WKScriptMessageHandler,
 
     private func handleLaunchRequest(id: String) {
         guard !launching else {
-            replyErr(id, message: "Launch already in progress")
+            replyErr(id, message: tmlL("Launch already in progress"))
             return
         }
         guard let tmlDll = state.findTmlAssembly() else {
-            replyErr(id, message: "tModLoader is not installed. Download a release or import tModLoader.zip first.")
+            replyErr(id, message: tmlL("tModLoader is not installed. Download a release or import tModLoader.zip first."))
             return
         }
         guard let contentDir = state.findTerrariaContent() else {
-            replyErr(id, message: "Terraria Content is missing. Import Terraria Content ZIP or place Content/Images in Files -> tML Pocket -> games/terraria/.")
+            replyErr(id, message: tmlL("Terraria Content is missing. Import Terraria Content ZIP or place Content/Images in Files -> tML Pocket -> games/terraria/."))
             return
         }
 
@@ -695,7 +695,7 @@ final class WebLauncherViewController: UIViewController, WKScriptMessageHandler,
         let cachePath = state.cacheDir.path
 
         replyOk(id, data: ["handedOff": true])
-        updateStartupOverlay(title: "Launching tModLoader", detail: "Initializing CoreCLR & Metal...", progress: -1)
+        updateStartupOverlay(title: tmlL("Launching tModLoader"), detail: tmlL("Initializing CoreCLR & Metal..."), progress: -1)
         state.appendLog("[WebLauncher] Launching \(tmlDll.path) with Content=\(contentDir.path)")
 
         Timer.scheduledTimer(withTimeInterval: 0.15, repeats: false) { [weak self] _ in
@@ -717,7 +717,7 @@ final class WebLauncherViewController: UIViewController, WKScriptMessageHandler,
             self.launching = false
             self.refreshToolsPill()
             if rc != 0 {
-                self.state.lastError = err.isEmpty ? "tModLoader exited with code \(rc)" : err
+                self.state.lastError = err.isEmpty ? tmlL("tModLoader exited with code %@", String(rc)) : err
             }
             self.pushSnapshot()
             self.webView?.evaluateJavaScript(
@@ -725,12 +725,12 @@ final class WebLauncherViewController: UIViewController, WKScriptMessageHandler,
                 completionHandler: nil
             )
             if rc != 0 {
-                let msg = err.isEmpty ? "tModLoader exited with code \(rc). Check View Logs or iOS JIT -> Share for details." : err
-                let alert = UIAlertController(title: "Launch Failed", message: msg, preferredStyle: .alert)
-                alert.addAction(UIAlertAction(title: "Open Logs", style: .default) { [weak self] _ in
+                let msg = err.isEmpty ? tmlL("tModLoader exited with code %@. Check View Logs or iOS JIT -> Share for details.", String(rc)) : err
+                let alert = UIAlertController(title: tmlL("Launch Failed"), message: msg, preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: tmlL("Open Logs"), style: .default) { [weak self] _ in
                     self?.openNativeTools()
                 })
-                alert.addAction(UIAlertAction(title: "OK", style: .cancel))
+                alert.addAction(UIAlertAction(title: tmlL("OK"), style: .cancel))
                 self.present(alert, animated: true)
             }
         }
