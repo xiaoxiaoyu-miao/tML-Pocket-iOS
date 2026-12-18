@@ -1,6 +1,9 @@
 # Build FNA3D for iOS targeting pure SDL3 Metal GPU (no OpenGL, no macOS 10.9 target override).
 set(FNA3D_DIR "${LIBS_DIR}/FNA3D")
 
+# Make Metal the hard default FNA3D renderer on Apple/iOS and verify the SDL_GPU driver is Metal.
+include("${CMAKE_CURRENT_LIST_DIR}/PatchFna3dIos.cmake")
+
 add_library(mojoshader STATIC
     "${FNA3D_DIR}/MojoShader/mojoshader.c"
     "${FNA3D_DIR}/MojoShader/mojoshader_effects.c"

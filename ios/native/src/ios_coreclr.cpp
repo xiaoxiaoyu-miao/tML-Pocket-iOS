@@ -344,6 +344,8 @@ void configure_common_env(
 
     // SDL3 Metal + CoreAudio configuration for FNA/FNA3D/FAudio.
     // FNA3D's SDL_GPU driver registers as "SDLGPU" and aliases "Metal" -> SDLGPU + metal.
+    // PatchFna3dIos.cmake also makes Metal the hard default inside FNA3D on Apple/iOS
+    // and rejects any non-Metal SDL_GPU driver.
     setenv("FNA_PLATFORM_BACKEND", "SDL2", 1);
     setenv("FNA3D_FORCE_DRIVER", "Metal", 1);
     setenv("SDL_GPU_DRIVER", "metal", 1);
